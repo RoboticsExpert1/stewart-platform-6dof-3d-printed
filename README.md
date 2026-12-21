@@ -1,0 +1,128 @@
+# 3D-Printed Stewart Platform (6-DOF, MG996R ×6)
+
+[English](README.md) | [한국어](README.ko.md)
+
+[![Watch the build video](https://img.youtube.com/vi/wZ4mBSUarbU/maxresdefault.jpg)](https://youtu.be/wZ4mBSUarbU)
+
+[![The platform moving](docs/operation.gif)](https://youtu.be/wZ4mBSUarbU)
+
+A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, six MG996R hobby servos (one at the base and one at the top of every leg), 12 small bearings and M4 screws driven straight into the plastic: no nuts, no ball joints, no supports.
+
+| | |
+|---|---|
+| Video | https://youtu.be/wZ4mBSUarbU |
+| CAD (STEP, GrabCAD) | GRABCAD_URL |
+
+> **Subtitles in 21 languages.** Turn on CC in the video and pick your language: Korean, Dutch, German, Russian, Vietnamese, Bengali, Spanish, Arabic, English, Ukrainian, Italian, Indonesian, Japanese, Chinese (Traditional), Thai, Turkish, Portuguese, Polish, French, Filipino, Hindi.
+
+## What's in this repo
+
+| Path | Contents |
+|---|---|
+| `stewart_platform_R022_assembly.step` | Final assembly (design revision R022) in the home pose, real CAD solids, 64 parts |
+| `controller/` | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
+| `controller/firmware/stewart_pca9685/` | Arduino sketch for the PCA9685 servo board |
+| `controller/sequences/` | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
+| `urdf/R022/` | URDF + meshes the controller loads |
+| `src/` | Kinematics, strength check and URDF export used to design it |
+
+## How it moves
+
+Each leg is crank → rod → yoke/swivel → top crank (3-RRSR). The six servo angles are solved from the desired top-plate pose (X, Y, Z, Roll, Pitch, Yaw) by inverse kinematics in `controller/stewart.py`. Kutzbach–Grübler: 17 links, 18 one-DOF joints → M = 6.
+
+Workspace around the home pose:
+
+| Axis | Range |
+|---|---|
+| X | ±32.5 mm |
+| Y | ±37.5 mm |
+| Z | −26.5 … +39 mm |
+| Roll / Pitch | −13.5 … +21° / ±15.5° |
+| Yaw | ±20.5° |
+
+Design payload 0.5 kg (strength checked by calculation, not load-tested).
+
+## Printed parts
+
+Export each print body from the STEP. PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 5 top/bottom, 40 % gyroid (plates 20 %), **no supports**, elephant-foot compensation 0.15 mm. About 590 g in total.
+
+| Part | Qty | Orientation |
+|---|---|---|
+| test_coupon | 1 | as is — **print first** to check bearing / pin fit |
+| base_plate | 1 | as is |
+| servo_mount | 3 | floor down, 5 mm brim |
+| platform | 1 | upside down |
+| deck | 1 | upside down |
+| crank | 6 | horn recess down |
+| rod | 3 | flat, both pins up |
+| yoke | 3 | bearing pocket up |
+| swivel | 3 | bearing pocket up |
+| pin | 6 | shoulder down, 3 mm brim |
+
+## Purchased parts
+
+| Item | Qty |
+|---|---|
+| MG996R servo + metal round horn (PCD 14, M3) | 6 |
+| 688 bearing (8×16×5) | 12 |
+| M3×4 / M3×10 | 24 / 6 |
+| M4×8 / M4×10 / M4×12 / M4×16 | 21 / 18 / 3 / 6 |
+| M4 washer Ø9 | 12 |
+| Arduino Uno or Nano | 1 |
+| PCA9685 16-channel PWM board | 1 |
+| 5–6 V power supply, **≥ 10 A** | 1 |
+
+## Wiring
+
+- Arduino A4 → PCA9685 SDA, A5 → SCL, 5V → VCC (logic), GND common.
+- Servo power: separate 5–6 V ≥ 10 A supply into the PCA9685 V+ terminal. **Never power the servos from the Arduino 5V.**
+- Servos base_0, base_1, base_2, top_0, top_1, top_2 → PCA9685 channels 10–15.
+- Route the three top-servo cables down through the platform centre hole with some slack.
+
+## Firmware
+
+Open `controller/firmware/stewart_pca9685/stewart_pca9685.ino` in the Arduino IDE, install **Adafruit PWM Servo Driver Library** from the Library Manager and upload.
+Serial 115200: `T t0..t5` (PCA9685 ticks), `H` (home), `X` (all off).
+`P90[]` holds the home tick of each of my servos — recalibrate it for yours.
+
+## Controller
+
+```
+pip install -r requirements.txt
+python controller/app.py            # or run_controller.bat
+python controller/app.py --port COM5
+python controller/test_consistency.py   # checks URDF vs CAD (or run_test.bat)
+```
+
+The GUI labels are Korean: 수동 = Manual, 시퀀스 = Sequence, 테스트 모드 = Test mode.
+
+1. Starts in **test mode**: nothing is sent, the 3D view shows the result.
+2. Move the six sliders (X, Y, Z, Roll, Pitch, Yaw) or load a sequence from the Sequence tab and play it.
+3. When it looks right, connect the Arduino port and untick test mode — the real robot follows.
+
+## Assembly order (short)
+
+1. Print `test_coupon`. The 688 should press in with a click and not fall out; the pin should fit the inner race without play.
+2. Press one 688 into every crank, yoke and swivel **from the side opposite the pin**, past the lip.
+3. Base: base_plate → servo_mount (M4×8 ×3), base servos M4×10 ×4.
+4. Platform: top servos into their windows, M4×8 ×4.
+5. Send `H` (home), fit horns, M3×10 centre screw, cranks with M3×4 ×4.
+6. Elbow: rod pin into the base-crank bearing, washer + M4×10.
+7. Swivel + yoke: loose pin, washer + M4×12.
+8. Swivel → top crank: loose pin, washer + M4×16.
+9. Close each leg at home height: rod top pin into the yoke bearing, washer + M4×10.
+10. Deck: washer + M4×16 ×3. Screw the base to the desk through its 3 rim holes.
+
+## Limits
+
+- MG996R gear backlash stays in the system (a few tenths of a degree).
+- Servo limit ±70°; keep moves inside the workspace above.
+- Fits depend on your printer: print the test coupon first.
+
+## License
+
+See [LICENSE.en.md](LICENSE.en.md) (English translation). The Korean [LICENSE](LICENSE) is the governing text.
+
+## Author
+
+LEE SUCHEOL (이수철) · YouTube [@robotics_expert](https://www.youtube.com/@robotics_expert) · GitHub [RoboticsExpert1](https://github.com/RoboticsExpert1)
