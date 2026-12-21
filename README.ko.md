@@ -18,7 +18,7 @@
 
 | 경로 | 내용 |
 |---|---|
-| `3D Design/stewart_platform_R022_assembly.step` | 최종 조립품(설계 R022), 홈 자세, 실제 CAD 솔리드 64개 부품 |
+| `3D Model/stewart_platform_R022_assembly.step` | 최종 조립품(설계 R022), 홈 자세, 실제 CAD 솔리드 64개 부품 |
 | `한국어/` | **한국어 화면 제어 프로그램** (아래 항목이 모두 이 안에 있음) |
 | `English/` | 같은 제어 프로그램의 영어 화면판 |
 | `한국어/controller/` | 파이썬 제어 프로그램 (PySide6 화면, 3D 보기, 슬라이더, 시퀀스, 토크 추정) |
