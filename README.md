@@ -6,7 +6,7 @@
 
 [![The platform moving](docs/operation.gif)](https://youtu.be/wZ4mBSUarbU)
 
-A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, six MG996R hobby servos (one at the base and one at the top of every leg), 12 small bearings and M4 screws driven straight into the plastic: no nuts, no ball joints, no supports.
+A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, six MG996R hobby servos (one at the base and one at the top of every leg), 12 small bearings and M4 screws driven straight into the plastic: no nuts, no ball joints, and minimal supports.
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ Design payload 0.5 kg (strength checked by calculation, not load-tested).
 
 ## Printed parts
 
-Export each print body from the STEP. PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 5 top/bottom, 40 % gyroid (plates 20 %), **no supports**, elephant-foot compensation 0.15 mm. About 590 g in total.
+Export each print body from the STEP. PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 5 top/bottom, 40 % gyroid (plates 20 %), **minimal supports** (only where needed), elephant-foot compensation 0.15 mm. About 590 g in total.
 
 | Part | Qty | Orientation |
 |---|---|---|
