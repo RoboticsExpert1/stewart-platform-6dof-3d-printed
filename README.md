@@ -11,7 +11,6 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 | | |
 |---|---|
 | Video | https://youtu.be/wZ4mBSUarbU |
-| CAD (STEP, GrabCAD) | GRABCAD_URL |
 
 > **Subtitles in 21 languages.** Turn on CC in the video and pick your language: Korean, Dutch, German, Russian, Vietnamese, Bengali, Spanish, Arabic, English, Ukrainian, Italian, Indonesian, Japanese, Chinese (Traditional), Thai, Turkish, Portuguese, Polish, French, Filipino, Hindi.
 
