@@ -18,7 +18,7 @@
 
 | 경로 | 내용 |
 |---|---|
-| `stewart_platform_R022_assembly.step` | 최종 조립품(설계 R022), 홈 자세, 실제 CAD 솔리드 64개 부품 |
+| `3D Design/stewart_platform_R022_assembly.step` | 최종 조립품(설계 R022), 홈 자세, 실제 CAD 솔리드 64개 부품 |
 | `controller/` | 파이썬 제어 프로그램 (PySide6 화면, 3D 보기, 슬라이더, 시퀀스, 토크 추정) |
 | `controller/firmware/stewart_pca9685/` | PCA9685 서보 보드용 아두이노 스케치 |
 | `controller/sequences/` | 예제 동작 (`axis_check`, `wave_circle`, `lift_twist_tilt`) |

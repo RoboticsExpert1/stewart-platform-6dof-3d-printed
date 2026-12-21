@@ -18,7 +18,7 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 
 | Path | Contents |
 |---|---|
-| `stewart_platform_R022_assembly.step` | Final assembly (design revision R022) in the home pose, real CAD solids, 64 parts |
+| `3D Design/stewart_platform_R022_assembly.step` | Final assembly (design revision R022) in the home pose, real CAD solids, 64 parts |
 | `controller/` | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
 | `controller/firmware/stewart_pca9685/` | Arduino sketch for the PCA9685 servo board |
 | `controller/sequences/` | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
