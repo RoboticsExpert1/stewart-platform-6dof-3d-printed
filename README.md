@@ -18,7 +18,7 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 
 | Path | Contents |
 |---|---|
-| `3D Model/stewart_platform_R022_assembly.step` | Final assembly (design revision R022) in the home pose, real CAD solids, 64 parts |
+| `3D Model/stewart_platform_R023_assembly.step` | Final assembly (design revision R023) in the home pose, real CAD solids, 64 parts |
 | `English/` | **Controller with an English UI** (everything below is inside it) |
 | `한국어/` | The same controller with a Korean UI |
 | `English/controller/` | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
@@ -26,6 +26,8 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 | `English/controller/sequences/` | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
 | `English/urdf/R022/` | URDF + meshes the controller loads |
 | `English/src/` | Kinematics, strength check and URDF export used to design it |
+
+> **Update (R023): bearing fit fixed.** As you saw in the video, the bearings were too tight and had to be filed to fit (R022 pocket Ø15.95, smaller than the 16.0 mm 688 bearing). This upload widens the bearing pocket to **Ø16.10** and removes the snap lip, so the bearings press in without filing. Only the parts with a bearing pocket changed: crank ×6, yoke ×3, swivel ×3 and test_coupon. Motion and controller are unchanged (the controller still uses `urdf/R022/`, same geometry).
 
 ## How it moves
 
