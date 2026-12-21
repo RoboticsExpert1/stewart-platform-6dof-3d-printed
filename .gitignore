@@ -1,4 +1,4 @@
 __pycache__/
 *.pyc
 .venv/
-build/*/strength_report.txt
+*/build/*/strength_report.txt

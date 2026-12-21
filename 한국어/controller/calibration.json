@@ -1,0 +1,13 @@
+{
+  "_note": "R013: zero points (0 deg / 90 deg / 180 deg in PCA9685 ticks, 50 Hz, oscillator 27 MHz) taken from Dual_6-DOF_Robot_arm/servo_calibration_dual/python/servo_calib_v2.json, board ports 11..16 = CH10..CH15 (G-J1..G-J6), which are the 6 MG996R used here. Servo order = controller order base_0..2, top_0..2 -> G-J1..G-J6, plugged in at the same channels CH10..CH15 (firmware CH[] table must match). Model angle a (deg, 0 = home crank) -> calibrated servo angle = home_deg + direction*(a + trim_deg) -> ticks by piecewise-linear p0/p90/p180 (same as calib.h angleToTicks). Fit the horn so the crank is at its home position when the servo is at 90 deg (calibrated). Base: + = crank tip UP, home = crank horizontal toward the centre. Top: + = CCW seen from ABOVE, home = crank radially OUT. direction: VERIFY with +10 deg on each servo, flip if wrong.",
+  "unit": "pca9685_ticks",
+  "source": "Dual_6-DOF_Robot_arm/servo_calibration_dual/python/servo_calib_v2.json (ch 10..15)",
+  "servos": [
+    {"servo": "base_0", "cal": "G-J1", "channel": 10, "p0": 104, "p90": 296, "p180": 488, "home_deg": 90.0, "direction": 1, "trim_deg": 0.0},
+    {"servo": "base_1", "cal": "G-J2", "channel": 11, "p0": 108, "p90": 297, "p180": 490, "home_deg": 90.0, "direction": 1, "trim_deg": 0.0},
+    {"servo": "base_2", "cal": "G-J3", "channel": 12, "p0": 115, "p90": 308, "p180": 498, "home_deg": 90.0, "direction": 1, "trim_deg": 0.0},
+    {"servo": "top_0", "cal": "G-J4", "channel": 13, "p0": 105, "p90": 297, "p180": 492, "home_deg": 90.0, "direction": -1, "trim_deg": 0.0},
+    {"servo": "top_1", "cal": "G-J5", "channel": 14, "p0": 110, "p90": 301, "p180": 498, "home_deg": 90.0, "direction": -1, "trim_deg": 0.0},
+    {"servo": "top_2", "cal": "G-J6", "channel": 15, "p0": 109, "p90": 283, "p180": 483, "home_deg": 90.0, "direction": -1, "trim_deg": 0.0}
+  ]
+}

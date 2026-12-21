@@ -19,15 +19,17 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 | Path | Contents |
 |---|---|
 | `3D Design/stewart_platform_R022_assembly.step` | Final assembly (design revision R022) in the home pose, real CAD solids, 64 parts |
-| `controller/` | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
-| `controller/firmware/stewart_pca9685/` | Arduino sketch for the PCA9685 servo board |
-| `controller/sequences/` | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
-| `urdf/R022/` | URDF + meshes the controller loads |
-| `src/` | Kinematics, strength check and URDF export used to design it |
+| `English/` | **Controller with an English UI** (everything below is inside it) |
+| `한국어/` | The same controller with a Korean UI |
+| `English/controller/` | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
+| `English/controller/firmware/stewart_pca9685/` | Arduino sketch for the PCA9685 servo board |
+| `English/controller/sequences/` | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
+| `English/urdf/R022/` | URDF + meshes the controller loads |
+| `English/src/` | Kinematics, strength check and URDF export used to design it |
 
 ## How it moves
 
-Each leg is crank → rod → yoke/swivel → top crank (3-RRSR). The six servo angles are solved from the desired top-plate pose (X, Y, Z, Roll, Pitch, Yaw) by inverse kinematics in `controller/stewart.py`. Kutzbach–Grübler: 17 links, 18 one-DOF joints → M = 6.
+Each leg is crank → rod → yoke/swivel → top crank (3-RRSR). The six servo angles are solved from the desired top-plate pose (X, Y, Z, Roll, Pitch, Yaw) by inverse kinematics in `English/controller/stewart.py`. Kutzbach–Grübler: 17 links, 18 one-DOF joints → M = 6.
 
 Workspace around the home pose:
 
@@ -80,20 +82,21 @@ Export each print body from the STEP. PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls
 
 ## Firmware
 
-Open `controller/firmware/stewart_pca9685/stewart_pca9685.ino` in the Arduino IDE, install **Adafruit PWM Servo Driver Library** from the Library Manager and upload.
+Open `English/controller/firmware/stewart_pca9685/stewart_pca9685.ino` in the Arduino IDE, install **Adafruit PWM Servo Driver Library** from the Library Manager and upload.
 Serial 115200: `T t0..t5` (PCA9685 ticks), `H` (home), `X` (all off).
 `P90[]` holds the home tick of each of my servos — recalibrate it for yours.
 
 ## Controller
 
 ```
+cd English
 pip install -r requirements.txt
 python controller/app.py            # or run_controller.bat
 python controller/app.py --port COM5
 python controller/test_consistency.py   # checks URDF vs CAD (or run_test.bat)
 ```
 
-The GUI labels are Korean: 수동 = Manual, 시퀀스 = Sequence, 테스트 모드 = Test mode.
+Use the `English/` folder for the English UI. The `한국어/` folder has the same code with a Korean UI; only the on-screen text differs.
 
 1. Starts in **test mode**: nothing is sent, the 3D view shows the result.
 2. Move the six sliders (X, Y, Z, Roll, Pitch, Yaw) or load a sequence from the Sequence tab and play it.

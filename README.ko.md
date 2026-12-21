@@ -19,15 +19,17 @@
 | 경로 | 내용 |
 |---|---|
 | `3D Design/stewart_platform_R022_assembly.step` | 최종 조립품(설계 R022), 홈 자세, 실제 CAD 솔리드 64개 부품 |
-| `controller/` | 파이썬 제어 프로그램 (PySide6 화면, 3D 보기, 슬라이더, 시퀀스, 토크 추정) |
-| `controller/firmware/stewart_pca9685/` | PCA9685 서보 보드용 아두이노 스케치 |
-| `controller/sequences/` | 예제 동작 (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
-| `urdf/R022/` | 제어 프로그램이 읽는 URDF와 메쉬 |
-| `src/` | 설계에 쓴 기구학, 강도 계산, URDF 내보내기 |
+| `한국어/` | **한국어 화면 제어 프로그램** (아래 항목이 모두 이 안에 있음) |
+| `English/` | 같은 제어 프로그램의 영어 화면판 |
+| `한국어/controller/` | 파이썬 제어 프로그램 (PySide6 화면, 3D 보기, 슬라이더, 시퀀스, 토크 추정) |
+| `한국어/controller/firmware/stewart_pca9685/` | PCA9685 서보 보드용 아두이노 스케치 |
+| `한국어/controller/sequences/` | 예제 동작 (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
+| `한국어/urdf/R022/` | 제어 프로그램이 읽는 URDF와 메쉬 |
+| `한국어/src/` | 설계에 쓴 기구학, 강도 계산, URDF 내보내기 |
 
 ## 움직이는 원리
 
-다리 하나는 크랭크 → 로드 → 요크/스위블 → 위 크랭크(3-RRSR)입니다. 원하는 위 판 자세(X, Y, Z, Roll, Pitch, Yaw)를 넣으면 `controller/stewart.py`의 역기구학이 서보 6개의 각도를 계산합니다. Kutzbach–Grübler로 세면 링크 17개, 1자유도 관절 18개 → 자유도 6입니다.
+다리 하나는 크랭크 → 로드 → 요크/스위블 → 위 크랭크(3-RRSR)입니다. 원하는 위 판 자세(X, Y, Z, Roll, Pitch, Yaw)를 넣으면 `한국어/controller/stewart.py`의 역기구학이 서보 6개의 각도를 계산합니다. Kutzbach–Grübler로 세면 링크 17개, 1자유도 관절 18개 → 자유도 6입니다.
 
 홈 자세 기준 움직임 범위:
 
@@ -80,18 +82,21 @@ STEP에서 부품 몸체를 하나씩 내보내 출력하세요. PLA, 0.4 노즐
 
 ## 펌웨어
 
-아두이노 IDE에서 `controller/firmware/stewart_pca9685/stewart_pca9685.ino`를 열고, 라이브러리 매니저에서 **Adafruit PWM Servo Driver Library**를 설치한 뒤 업로드합니다.
+아두이노 IDE에서 `한국어/controller/firmware/stewart_pca9685/stewart_pca9685.ino`를 열고, 라이브러리 매니저에서 **Adafruit PWM Servo Driver Library**를 설치한 뒤 업로드합니다.
 시리얼 115200: `T t0..t5`(PCA9685 틱), `H`(홈), `X`(전체 끔).
 `P90[]`은 제 서보의 홈 틱 값입니다. 본인 서보에 맞게 다시 맞추세요.
 
 ## 제어 프로그램
 
 ```
+cd 한국어
 pip install -r requirements.txt
 python controller/app.py            # 또는 run_controller.bat
 python controller/app.py --port COM5
 python controller/test_consistency.py   # URDF와 CAD 일치 확인 (또는 run_test.bat)
 ```
+
+영어 화면이 필요하면 `English/` 폴더를 쓰세요. 코드는 같고 화면 글자만 다릅니다.
 
 1. **테스트 모드**로 시작합니다. 로봇에는 아무것도 보내지 않고 3D 화면에서만 움직입니다.
 2. 슬라이더 6개(X, Y, Z, Roll, Pitch, Yaw)를 움직이거나, 시퀀스 탭에서 예제를 불러와 재생합니다.
