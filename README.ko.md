@@ -18,18 +18,18 @@
 
 | 경로 | 내용 |
 |---|---|
-| `3D Model/stewart_platform_R023_assembly.step` | 최종 조립품(설계 R023), 홈 자세, 실제 CAD 솔리드 64개 부품 |
-| `한국어/` | **한국어 화면 제어 프로그램** (아래 항목이 모두 이 안에 있음) |
-| `English/` | 같은 제어 프로그램의 영어 화면판 |
-| `한국어/controller/` | 파이썬 제어 프로그램 (PySide6 화면, 3D 보기, 슬라이더, 시퀀스, 토크 추정) |
-| `한국어/controller/firmware/stewart_pca9685/` | PCA9685 서보 보드용 아두이노 스케치 |
-| `한국어/controller/sequences/` | 예제 동작 (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
-| `한국어/urdf/R022/` | 제어 프로그램이 읽는 URDF와 메쉬 |
-| `한국어/src/` | 설계에 쓴 기구학, 강도 계산, URDF 내보내기 |
+| [3D Model/stewart_platform_R023_assembly.step](3D%20Model/stewart_platform_R023_assembly.step) | 최종 조립품(설계 R023), 홈 자세, 실제 CAD 솔리드 64개 부품 |
+| [한국어/](한국어) | **한국어 화면 제어 프로그램** (아래 항목이 모두 이 안에 있음) |
+| [English/](English) | 같은 제어 프로그램의 영어 화면판 |
+| [한국어/controller/](한국어/controller) | 파이썬 제어 프로그램 (PySide6 화면, 3D 보기, 슬라이더, 시퀀스, 토크 추정) |
+| [한국어/controller/firmware/stewart_pca9685/](한국어/controller/firmware/stewart_pca9685) | PCA9685 서보 보드용 아두이노 스케치 |
+| [한국어/controller/sequences/](한국어/controller/sequences) | 예제 동작 (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
+| [한국어/urdf/R022/](한국어/urdf/R022) | 제어 프로그램이 읽는 URDF와 메쉬 |
+| [한국어/src/](한국어/src) | 설계에 쓴 기구학, 강도 계산, URDF 내보내기 |
 
 > **업데이트 (R023): 베어링 결합 문제 수정.** 영상에서 보신 것처럼 베어링이 너무 빡빡해서 줄로 갈아 끼웠습니다 (R022 포켓 Ø15.95, 688 베어링 외경 16.0보다 작음). 이번 업로드에서는 베어링 포켓을 **Ø16.10**으로 넓히고 입구 스냅 턱을 없애서, 갈지 않고 바로 끼울 수 있습니다. 바뀐 부품은 베어링 포켓이 있는 크랭크 ×6, 요크 ×3, 스위블 ×3, 시험편뿐입니다. 움직임과 제어 프로그램은 같습니다 (제어 프로그램은 형상이 같아서 `urdf/R022/`를 그대로 씁니다).
 
-## 움직이는 원리
+## 원리
 
 다리 하나는 크랭크 → 로드 → 요크/스위블 → 위 크랭크(3-RRSR)입니다. 원하는 위 판 자세(X, Y, Z, Roll, Pitch, Yaw)를 넣으면 `한국어/controller/stewart.py`의 역기구학이 서보 6개의 각도를 계산합니다. Kutzbach–Grübler로 세면 링크 17개, 1자유도 관절 18개 → 자유도 6입니다.
 
@@ -104,7 +104,7 @@ python controller/test_consistency.py   # URDF와 CAD 일치 확인 (또는 run_
 2. 슬라이더 6개(X, Y, Z, Roll, Pitch, Yaw)를 움직이거나, 시퀀스 탭에서 예제를 불러와 재생합니다.
 3. 화면에서 확인했으면 아두이노 포트를 연결하고 테스트 모드를 해제합니다. 실제 로봇이 따라 움직입니다.
 
-## 조립 순서 (요약)
+## 조립
 
 1. `test_coupon` 출력. 688이 눌러서 '딱' 들어가고 안 빠지는지, 핀이 내륜에 흔들림 없이 끼워지는지 확인.
 2. 크랭크·요크·스위블에 688을 **핀 반대면에서** 턱을 넘어 걸릴 때까지 눌러 끼움.
@@ -125,7 +125,7 @@ python controller/test_consistency.py   # URDF와 CAD 일치 확인 (또는 run_
 
 ## 라이선스
 
-[LICENSE](LICENSE)(한국어 원문, 우선)를 따릅니다. 영어 번역은 [LICENSE.en.md](LICENSE.en.md)입니다.
+[LSC 개인 사용 전용 라이선스 v1.1](LICENSE) (영어 번역: [LICENSE.en.md](LICENSE.en.md)). 개인의 비상업적 사용은 무료입니다. 회사·기관 사용, 재배포, 이 자료로 만든 콘텐츠의 공개는 사전 서면 허가가 필요합니다(3-1항).
 
 ## 만든 사람
 

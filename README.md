@@ -18,18 +18,18 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 
 | Path | Contents |
 |---|---|
-| `3D Model/stewart_platform_R023_assembly.step` | Final assembly (design revision R023) in the home pose, real CAD solids, 64 parts |
-| `English/` | **Controller with an English UI** (everything below is inside it) |
-| `한국어/` | The same controller with a Korean UI |
-| `English/controller/` | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
-| `English/controller/firmware/stewart_pca9685/` | Arduino sketch for the PCA9685 servo board |
-| `English/controller/sequences/` | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
-| `English/urdf/R022/` | URDF + meshes the controller loads |
-| `English/src/` | Kinematics, strength check and URDF export used to design it |
+| [3D Model/stewart_platform_R023_assembly.step](3D%20Model/stewart_platform_R023_assembly.step) | Final assembly (design revision R023) in the home pose, real CAD solids, 64 parts |
+| [English/](English) | **Controller with an English UI** (everything below is inside it) |
+| [한국어/](한국어) | The same controller with a Korean UI |
+| [English/controller/](English/controller) | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
+| [English/controller/firmware/stewart_pca9685/](English/controller/firmware/stewart_pca9685) | Arduino sketch for the PCA9685 servo board |
+| [English/controller/sequences/](English/controller/sequences) | Example motions (`axis_check`, `wave_circle`, `lift_twist_tilt`) |
+| [English/urdf/R022/](English/urdf/R022) | URDF + meshes the controller loads |
+| [English/src/](English/src) | Kinematics, strength check and URDF export used to design it |
 
 > **Update (R023): bearing fit fixed.** As you saw in the video, the bearings were too tight and had to be filed to fit (R022 pocket Ø15.95, smaller than the 16.0 mm 688 bearing). This upload widens the bearing pocket to **Ø16.10** and removes the snap lip, so the bearings press in without filing. Only the parts with a bearing pocket changed: crank ×6, yoke ×3, swivel ×3 and test_coupon. Motion and controller are unchanged (the controller still uses `urdf/R022/`, same geometry).
 
-## How it moves
+## How it works
 
 Each leg is crank → rod → yoke/swivel → top crank (3-RRSR). The six servo angles are solved from the desired top-plate pose (X, Y, Z, Roll, Pitch, Yaw) by inverse kinematics in `English/controller/stewart.py`. Kutzbach–Grübler: 17 links, 18 one-DOF joints → M = 6.
 
@@ -104,7 +104,7 @@ Use the `English/` folder for the English UI. The `한국어/` folder has the sa
 2. Move the six sliders (X, Y, Z, Roll, Pitch, Yaw) or load a sequence from the Sequence tab and play it.
 3. When it looks right, connect the Arduino port and untick test mode — the real robot follows.
 
-## Assembly order (short)
+## Assembly
 
 1. Print `test_coupon`. The 688 should press in with a click and not fall out; the pin should fit the inner race without play.
 2. Press one 688 into every crank, yoke and swivel **from the side opposite the pin**, past the lip.
@@ -125,7 +125,7 @@ Use the `English/` folder for the English UI. The `한국어/` folder has the sa
 
 ## License
 
-See [LICENSE.en.md](LICENSE.en.md) (English translation). The Korean [LICENSE](LICENSE) is the governing text.
+[LSC Personal Use License v1.1](LICENSE.en.md) (Korean original: [LICENSE](LICENSE)). Free for personal, non-commercial use. Company or institutional use, redistribution, and publishing content made with these files need prior written permission (section 3-1).
 
 ## Author
 
