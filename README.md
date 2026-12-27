@@ -19,6 +19,7 @@ A desktop 6-DOF Stewart platform you can print on any 256 mm bed. Three legs, si
 | Path | Contents |
 |---|---|
 | [3D Model/stewart_platform_R023_assembly.step](3D%20Model/stewart_platform_R023_assembly.step) | Final assembly (design revision R023) in the home pose, real CAD solids, 64 parts |
+| [3D Model/test_coupon_R023.stl](3D%20Model/test_coupon_R023.stl) | Fit test for the bearing pockets and pins, **print first** (not part of the assembly STEP) |
 | [English/](English) | **Controller with an English UI** (everything below is inside it) |
 | [한국어/](한국어) | The same controller with a Korean UI |
 | [English/controller/](English/controller) | Python control app (PySide6 GUI, 3D view, sliders, sequences, torque estimate) |
@@ -51,7 +52,7 @@ Export each print body from the STEP. PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls
 
 | Part | Qty | Orientation |
 |---|---|---|
-| test_coupon | 1 | as is — **print first** to check bearing / pin fit |
+| test_coupon ([test_coupon_R023.stl](3D%20Model/test_coupon_R023.stl)) | 1 | as is — **print first** to check bearing / pin fit |
 | base_plate | 1 | as is |
 | servo_mount | 3 | floor down, 5 mm brim |
 | platform | 1 | upside down |
@@ -106,8 +107,8 @@ Use the `English/` folder for the English UI. The `한국어/` folder has the sa
 
 ## Assembly
 
-1. Print `test_coupon`. The 688 should press in with a click and not fall out; the pin should fit the inner race without play.
-2. Press one 688 into every crank, yoke and swivel **from the side opposite the pin**, past the lip.
+1. Print `test_coupon`. It has three pockets (Ø16.05 / 16.10 / 16.15) and three pins (Ø8.00 / 8.05 / 8.15), marked with 1, 2 and 3 dots. The parts use the 2-dot size: the 688 should press into that pocket without filing, and the pin should fit the inner race without play.
+2. Press one 688 into every crank, yoke and swivel **from the side opposite the pin**, until it sits against the wall.
 3. Base: base_plate → servo_mount (M4×8 ×3), base servos M4×10 ×4.
 4. Platform: top servos into their windows, M4×8 ×4.
 5. Send `H` (home), fit horns, M3×10 centre screw, cranks with M3×4 ×4.
