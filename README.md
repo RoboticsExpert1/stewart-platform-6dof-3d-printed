@@ -130,4 +130,4 @@ Use the `English/` folder for the English UI. The `한국어/` folder has the sa
 
 ## Author
 
-LEE SUCHEOL (이수철) · YouTube [@robotics_expert](https://www.youtube.com/@robotics_expert) · GitHub [RoboticsExpert1](https://github.com/RoboticsExpert1)
+LEE SUCHEOL (이수철) · YouTube [Roboticist Lee Sucheol (@robotics_expert)](https://www.youtube.com/@robotics_expert) · GitHub [RoboticsExpert1](https://github.com/RoboticsExpert1)
